@@ -19,18 +19,18 @@ app.use(cors())
 const PORT = process.env.PORT || 3000;
 
 //Rota POST - Cadastrar novo produto
-app.post('/cadPessoa', (req, res) => {
+app.post('/cadPessoas', (req, res) => {
   // As variáveis dentro dos {} recebem os dados que vieram do front-end
-  const { nome_pessoa, sobrenome_pessoa } = req.body;
+  const {nome_pessoas} = req.body;
 
   //Se os dados que vieram do font-end forem em branco
-  if (!nome_pessoa|| !sobrenome_pessoa) {
+  if (!nome_pessoas) {
     return res.status(400).json({ error: 'Dados incompletos' });
   }
 
   //Realiza a inserção dos dados recebidos no banco de dados
-  const sql = 'INSERT INTO pessoa (nome_pessoa, sobrenome_pessoa) VALUES (?,?)';
-  db.query(sql, [nome_pessoa, sobrenome_pessoa], (err, result) => {
+  const sql = 'INSERT INTO pessoas (nome_pessoas) VALUES (?)';
+  db.query(sql, [nome_pessoas], (err, result) => {
     if (err) {
       if (err.code === 'ER_DUP_ENTRY') {
         return res.status(409).json({ error: 'Essa pessoa já foi cadastrada!' });
@@ -39,7 +39,7 @@ app.post('/cadPessoa', (req, res) => {
     }
 
     // Em caso de sucesso encaminha uma mensagem e o id do produto
-    res.status(201).json({ message: 'Pessoa cadastrad com sucesso!', id: result.insertId });
+    res.status(201).json({ message: 'Pessoa cadastrada com sucesso!', id: result.insertId });
   });
 });
 

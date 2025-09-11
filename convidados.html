@@ -34,7 +34,7 @@
         <h1>Cadastro de pessoas que visitaram o site</h1>
 
         <form id="pessoas">
-            <label for="nome">Nome:</label>
+            <label for="nome">Nome completo:</label>
             <input type="text" id="nome" required>
             <button type="submit">Cadastrar</button>
         </form>
@@ -46,17 +46,29 @@
             const form = document.getElementById("pessoas");
             const lista = document.getElementById("listaPessoas");
 
-            async function cadastrarPessoas(nome_pessoa) {
+            async function listaCadastrados(nome){
+                try{
+                    const resposta = await fetch('http://localhost:3000/cadPessoas', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body
+                    })
+                }
+
+            async function cadastrarPessoas(nome) {
             try {
                 // Seleciona a rota a ser usada
-                const resposta = await fetch('http://localhost:3000/cadPessoa', {
+                const resposta = await fetch('http://localhost:3000/cadPessoas', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 // Encaminha os dados que vieram como parametro no corpo do arquivo JSON
                 body: JSON.stringify({
-                    nome_pessoa: nome_pessoa
+                    nome_pessoas: nome
                 })
             });
 
